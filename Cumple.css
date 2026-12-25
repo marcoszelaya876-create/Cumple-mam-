@@ -1,0 +1,295 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    color: #5d3045;
+    background: #fff0f5;
+    text-align: center;
+}
+
+section {
+    min-height: 100vh;
+    padding: 70px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.portada {
+    background: linear-gradient(135deg, #f8b6c8, #ffe3ec);
+}
+
+.contenido-portada {
+    max-width: 600px;
+}
+
+.pequeno {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 30px;
+    background: #c94f7c;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a83d65;
+}
+
+.bienvenida {
+    background: #fff8fb;
+}
+
+.galeria {
+    background: #f9dce7;
+}
+
+.espacio-imagenes {
+    width: 100%;
+    max-width: 500px;
+    min-height: 250px;
+    border: 2px dashed #c94f7c;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.final {
+    background: linear-gradient(135deg, #ffe3ec, #f8b6c8);
+}
+
+/* Ventana de la carta */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(70, 20, 45, 0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.mostrar {
+    display: flex;
+}
+
+.carta {
+    position: relative;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px 25px;
+    border-radius: 20px;
+    background: #fffaf0;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    padding: 3px 12px;
+    background: transparent;
+    color: #8b3d5e;
+    font-size: 30px;
+}
+
+/* Decoraciones del fondo */
+.decoraciones {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.decoraciones span {
+    position: absolute;
+    opacity: 0.75;
+}
+
+.corazon {
+    color: #d94f7d;
+    font-size: 38px;
+}
+
+.corazon.uno {
+    top: 12%;
+    left: 7%;
+}
+
+.corazon.dos {
+    bottom: 18%;
+    right: 8%;
+}
+
+.globo {
+    font-size: 45px;
+}
+
+.globo.uno {
+    top: 25%;
+    right: 5%;
+}
+
+.globo.dos {
+    bottom: 30%;
+    left: 4%;
+}
+
+.pastel {
+    top: 48%;
+    left: 8%;
+    font-size: 42px;
+}
+
+.confeti {
+    color: #e7a52f;
+    font-size: 32px;
+}
+
+.confeti.uno {
+    top: 35%;
+    left: 20%;
+}
+
+.confeti.dos {
+    top: 70%;
+    right: 18%;
+}
+
+.confeti.tres {
+    bottom: 8%;
+    left: 45%;
+}
+
+/* Galería en forma de zigzag */
+
+.galeria {
+    position: relative;
+    overflow: hidden;
+}
+
+.texto-galeria {
+    max-width: 500px;
+}
+
+.galeria-zigzag {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    margin-top: 25px;
+}
+
+.marco-imagen {
+    width: 78%;
+    padding: 9px;
+    border: 5px solid white;
+    border-radius: 22px;
+    background: #f6b5c8;
+    box-shadow: 0 8px 18px rgba(120, 45, 75, 0.3);
+}
+
+.marco-imagen.izquierda {
+    align-self: flex-start;
+    transform: rotate(-2deg);
+}
+
+.marco-imagen.derecha {
+    align-self: flex-end;
+    transform: rotate(2deg);
+}
+
+.marco-imagen img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.galeria h2,
+.galeria p,
+.galeria-zigzag {
+    position: relative;
+    z-index: 1;
+}
+
+.imagen-clic {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.imagen-clic:hover {
+    transform: scale(1.03);
+}
+
+/* Visor de imágenes completas */
+.visor-imagen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(35, 10, 25, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.visor-imagen.mostrar {
+    display: flex;
+}
+
+.visor-imagen img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 4px solid white;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+}
+
+.cerrar-imagen {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 21;
+    padding: 2px 13px;
+    background: white;
+    color: #9d4968;
+    font-size: 32px;
+    line-height: 1;
+}
